@@ -49,4 +49,11 @@ services.AddAuthentication()
     });
 ```
 After registering a new App in [Github OAuth Apps](https://github.com/settings/developers) and [Linkedin Apps](https://www.linkedin.com/developers/apps), you can copy the `ClientId` and `ClientSecret` to the code.
+
 Notice `options.CallbackPath`, it should be exactly the relative path as registered in Callback/Redirect URLs.
+
+### Data Storage
+In the IdentityServer4 Quickstarts, it use SqlServer for data storage by default. But in **sjz**, the OAuth service will call User Profile Service to retrieve the user data.
+
+### ProfileService
+The default `Claims` included in OAuth token is very simple. To expose more information, `ProfileService` is created. This line `context.IssuedClaims.AddRange(context.Subject.Claims);` add more Claims (come from 3rd party) into `IssuedClaims`.
