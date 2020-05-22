@@ -13,7 +13,7 @@ IdentityServer4 is the most popular open source OpenID Connect and OAuth 2.0 fra
 The easiest way to implement an IdentityServer4 service is following its [Quickstarts](https://github.com/IdentityServer/IdentityServer4/tree/master/samples/Quickstarts) samples. It uses SqlServer as for data storage, and ASP.Net MVC Razer pages for client.
 
 However, it is too much for **sjz**. In **sjz**, I created a simple page (login.html) for login, and some APIs to handle in the backend. The URLs for each endpoint can be configed as 
-```
+```csharp
 services.AddIdentityServer(options =>
 {
     options.IssuerUri = Environment.GetEnvironmentVariable("ISSUER");
@@ -27,7 +27,7 @@ services.AddIdentityServer(options =>
 OpenID allows you to use an existing account to sign in to multiple websites, without needing to create new passwords. **sjz** allows to sign in with Github or Linkedin account.
 
 To achieve, you need to include `AspNet.Security.OAuth.GitHub` and `AspNet.Security.OAuth.Linkedin` to the project. Then ConfigureServices as 
-```
+```csharp
 services.AddAuthentication()
     .AddGitHub(options =>
     {
