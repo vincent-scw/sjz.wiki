@@ -57,3 +57,16 @@ In the IdentityServer4 Quickstarts, it use SqlServer for data storage by default
 
 ### ProfileService
 The default `Claims` included in OAuth token is very simple. To expose more information, `ProfileService` is created. This line `context.IssuedClaims.AddRange(context.Subject.Claims);` add more Claims (come from 3rd party) into `IssuedClaims`.
+
+### Usage
+In client service, adding below code.
+```csharp
+services.AddAuthentication("Bearer")
+    .AddJwtBearer("Bearer", options =>
+    {
+        options.RequireHttpsMetadata = false;    // to simplify, use http
+        // indicate OAuth service url, http://localhost:5010
+        options.Authority = Environment.GetEnvironmentVariable("AUTHORITY"); 
+        options.Audience = "imageapi";     // scope
+    });
+```
